@@ -42,6 +42,8 @@
     ::-webkit-scrollbar-track { background: #F5ECD7; border-radius: 99px; }
     ::-webkit-scrollbar-thumb { background: #D8BE92; border-radius: 99px; }
     ::-webkit-scrollbar-thumb:hover { background: #B89560; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     @keyframes waveDrift {
       0%, 100% { transform: translateX(0px); }
@@ -300,59 +302,46 @@
     <header class="relative shrink-0 overflow-hidden bg-gradient-to-r from-[#F6BE2D] via-[#F2AE1C] to-[#E19814] text-[#4A2E1B]">
       <div class="absolute -top-12 left-10 w-56 h-32 rounded-full bg-[#FFE48F]/45 blur-2xl pointer-events-none"></div>
 
-      <div class="px-4 sm:px-5 pt-2.5 pb-6 sm:pb-7 relative z-10 flex items-center justify-between gap-3">
-        <!-- Left: Bespoke Larger SĐ3D Crest Logo + Parish + GLV -->
-        <div class="flex items-center gap-3.5 min-w-0">
-          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#5C3A23] via-[#4A2E1B] to-[#2F1B0E] border-2 border-[#FFCA3A]/85 shadow-[0_6px_18px_rgba(74,46,27,0.3)] flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 72 72" class="w-12 h-12 sm:w-14 sm:h-14" aria-label="Logo Lớp SĐ3D">
-              <!-- Sunbeams behind Cross -->
-              <g stroke="#FFCA3A" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round">
-                <line x1="36" y1="4" x2="36" y2="8"/>
-                <line x1="21" y1="10" x2="24" y2="13"/>
-                <line x1="51" y1="10" x2="48" y2="13"/>
-                <line x1="16" y1="20" x2="20" y2="20"/>
-                <line x1="56" y1="20" x2="52" y2="20"/>
-              </g>
-              <!-- Radiant Golden Cross -->
-              <path d="M36 9v20M28 16h16" stroke="#FFD43B" stroke-width="3.6" stroke-linecap="round"/>
-              <!-- Stylized Twin Church Spire / Open Book Wings -->
-              <path d="M12 31 L20 19 L23 31 Z" fill="#E5A21A" fill-opacity="0.8"/>
-              <path d="M60 31 L52 19 L49 31 Z" fill="#E5A21A" fill-opacity="0.8"/>
-              <!-- Subtle Shield Framing -->
-              <path d="M10 32 Q36 27 62 32" stroke="#FFCA3A" stroke-opacity="0.45" stroke-width="1.3" fill="none"/>
-              <!-- Bold SĐ3D Monogram -->
-              <text x="36" y="50" text-anchor="middle" fill="#FFF8E7" font-size="18.5" font-weight="900" font-family="Segoe UI, system-ui, sans-serif" letter-spacing="0.4">SĐ3D</text>
-              <!-- Golden Wave Accent -->
-              <path d="M12 58 Q24 52 36 58 T60 56" stroke="#F4B41A" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-              <path d="M18 63 Q30 59 42 63 T56 62" stroke="#FFCA3A" stroke-opacity="0.5" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-              <h1 class="text-sm sm:text-lg font-extrabold text-[#3B2212] tracking-tight truncate">
-                Giáo xứ Tân Mai – Giáo phận Xuân Lộc
-              </h1>
-              <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[#4A2E1B]/12 text-[#3B2212] border border-[#4A2E1B]/15">
-                Năm học 2026 – 2027
-              </span>
-            </div>
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-[#59371E] font-semibold mt-1">
-              <button onclick="openGlvModal()" class="hover:underline cursor-pointer flex items-center gap-1" title="Nhấn để sửa tên GLV">
-                <span>GLV Chủ nhiệm:</span>
-                <strong id="headerGlvMain" class="text-[#3B2212] bg-[#FFFDF8]/65 px-2 py-0.5 rounded-full">Anna Đinh Thị Mỹ Ngọc</strong>
-              </button>
-              <span class="opacity-45 hidden sm:inline">•</span>
-              <button onclick="openGlvModal()" class="hover:underline cursor-pointer flex items-center gap-1" title="Nhấn để sửa tên GLV">
-                <span>GLV Phó chủ nhiệm:</span>
-                <strong id="headerGlvSub" class="text-[#3B2212] bg-[#FFFDF8]/65 px-2 py-0.5 rounded-full">Phêrô Nguyễn Minh Nhật</strong>
-              </button>
-            </div>
-          </div>
+      <div class="px-3.5 sm:px-5 pt-2.5 pb-6 sm:pb-7 relative z-10 grid grid-cols-[auto_1fr_auto] items-center gap-x-2.5 sm:gap-x-3.5 gap-y-1.5 sm:gap-y-1">
+        <!-- Col 1: Bespoke SĐ3D Crest Logo -->
+        <div class="col-start-1 row-start-1 sm:row-span-2 w-11 h-11 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#5C3A23] via-[#4A2E1B] to-[#2F1B0E] border-2 border-[#FFCA3A]/85 shadow-[0_6px_18px_rgba(74,46,27,0.3)] flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 72 72" class="w-9 h-9 sm:w-14 sm:h-14" aria-label="Logo Lớp SĐ3D">
+            <!-- Sunbeams behind Cross -->
+            <g stroke="#FFCA3A" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round">
+              <line x1="36" y1="4" x2="36" y2="8"/>
+              <line x1="21" y1="10" x2="24" y2="13"/>
+              <line x1="51" y1="10" x2="48" y2="13"/>
+              <line x1="16" y1="20" x2="20" y2="20"/>
+              <line x1="56" y1="20" x2="52" y2="20"/>
+            </g>
+            <!-- Radiant Golden Cross -->
+            <path d="M36 9v20M28 16h16" stroke="#FFD43B" stroke-width="3.6" stroke-linecap="round"/>
+            <!-- Stylized Twin Church Spire / Open Book Wings -->
+            <path d="M12 31 L20 19 L23 31 Z" fill="#E5A21A" fill-opacity="0.8"/>
+            <path d="M60 31 L52 19 L49 31 Z" fill="#E5A21A" fill-opacity="0.8"/>
+            <!-- Subtle Shield Framing -->
+            <path d="M10 32 Q36 27 62 32" stroke="#FFCA3A" stroke-opacity="0.45" stroke-width="1.3" fill="none"/>
+            <!-- Bold SĐ3D Monogram -->
+            <text x="36" y="50" text-anchor="middle" fill="#FFF8E7" font-size="18.5" font-weight="900" font-family="Segoe UI, system-ui, sans-serif" letter-spacing="0.4">SĐ3D</text>
+            <!-- Golden Wave Accent -->
+            <path d="M12 58 Q24 52 36 58 T60 56" stroke="#F4B41A" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <path d="M18 63 Q30 59 42 63 T56 62" stroke="#FFCA3A" stroke-opacity="0.5" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </svg>
         </div>
 
-        <!-- Top-Right Corner: "From Nhật with love ❤️" + Elongated Glowing Pill 3-Tab Switcher -->
-        <div class="flex flex-col sm:flex-row items-end sm:items-center gap-2 shrink-0">
-          <div class="hidden sm:flex items-center gap-1.5 bg-[#4A2E1B] p-1.5 rounded-full border border-[#7A5236]/60 shadow-md order-2 sm:order-1">
+        <!-- Col 2, Row 1: Parish Title + School Year (No Awkward Wrap) -->
+        <div class="col-start-2 row-start-1 min-w-0 flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2">
+          <h1 class="text-[12.5px] sm:text-lg font-extrabold text-[#3B2212] tracking-tight whitespace-nowrap truncate leading-tight">
+            Giáo xứ Tân Mai – Giáo phận Xuân Lộc
+          </h1>
+          <span class="w-fit text-[10px] sm:text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[#4A2E1B]/12 text-[#3B2212] border border-[#4A2E1B]/15 whitespace-nowrap leading-none">
+            Năm học 2026 – 2027
+          </span>
+        </div>
+
+        <!-- Col 3: Desktop Pill Switcher + Compact Drawer Toggle -->
+        <div class="col-start-3 row-start-1 sm:row-span-2 flex items-center gap-2 shrink-0 justify-self-end">
+          <div class="hidden sm:flex items-center gap-1.5 bg-[#4A2E1B] p-1.5 rounded-full border border-[#7A5236]/60 shadow-md">
             <button onclick="switchTab('students')" id="pill-students" title="Chuyên cần" aria-label="Chuyên cần" class="min-w-[82px] h-11 px-2.5 rounded-full flex flex-col items-center justify-center gap-0.5 transition-all cursor-pointer">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
               <span class="text-[9.5px] font-extrabold leading-none">Chuyên cần</span>
@@ -367,12 +356,20 @@
             </button>
           </div>
 
-          <button onclick="handleToggleDrawer()" class="order-1 sm:order-2 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#4A2E1B] hover:bg-[#5E3C24] text-[#FFCA3A] shadow-md cursor-pointer transition border border-[#7A5236]/60" title="From Nhật with love">
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-            <span class="text-[11px] font-bold italic tracking-wide text-[#FFF5D6] whitespace-nowrap flex items-center gap-1">
-              From Nhật with love
-              <svg class="w-3.5 h-3.5 text-[#EF4444] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-            </span>
+          <button onclick="handleToggleDrawer()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#4A2E1B] hover:bg-[#5E3C24] text-[#FFCA3A] shadow-md cursor-pointer transition border border-[#7A5236]/60 flex items-center justify-center shrink-0" title="Mở thanh thông tin" aria-label="Mở thanh thông tin">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+
+        <!-- Row 2: Single-Line GLV Strip (No Chủ nhiệm / Phó chủ nhiệm) -->
+        <div class="col-span-3 sm:col-span-1 sm:col-start-2 row-start-2 min-w-0 flex items-center gap-1.5 text-[10.5px] sm:text-xs text-[#59371E] font-semibold whitespace-nowrap overflow-x-auto no-scrollbar">
+          <span class="font-extrabold text-[#4A2E1B] shrink-0">GLV:</span>
+          <button onclick="openGlvModal()" class="hover:underline cursor-pointer shrink-0" title="Nhấn để sửa tên GLV">
+            <strong id="headerGlvMain" class="text-[#3B2212] bg-[#FFFDF8]/70 px-2 py-0.5 rounded-full whitespace-nowrap">Anna Đinh Thị Mỹ Ngọc</strong>
+          </button>
+          <span class="opacity-50 shrink-0">•</span>
+          <button onclick="openGlvModal()" class="hover:underline cursor-pointer shrink-0" title="Nhấn để sửa tên GLV">
+            <strong id="headerGlvSub" class="text-[#3B2212] bg-[#FFFDF8]/70 px-2 py-0.5 rounded-full whitespace-nowrap">Phêrô Nguyễn Minh Nhật</strong>
           </button>
         </div>
       </div>
