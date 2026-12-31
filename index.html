@@ -439,17 +439,17 @@
                 </span>
               </div>
 
-              <div class="flex flex-wrap items-center gap-1.5">
-                <div class="inline-flex rounded-full bg-[#F3E7CE] p-0.5 border border-[#E2CFA8] text-[11px] font-bold">
-                  <button onclick="setStudentFilter('all')" id="f-all" class="px-2.5 py-0.5 rounded-full cursor-pointer transition">Tất cả</button>
-                  <button onclick="setStudentFilter('alert')" id="f-alert" class="px-2.5 py-0.5 rounded-full cursor-pointer transition">Cảnh báo</button>
+              <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+                <div class="flex items-center gap-2.5">
+                  <button onclick="setStudentFilter('all')" id="f-all" class="px-4 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition border shadow-sm">Tất cả</button>
+                  <button onclick="setStudentFilter('alert')" id="f-alert" class="px-4 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition border shadow-sm">Cảnh báo</button>
                 </div>
                 <input
                   id="studentSearch"
                   type="text"
                   oninput="renderStudents()"
                   placeholder="Tìm tên / MHV..."
-                  class="px-3 py-1 rounded-full bg-[#FFFDF8] border border-[#DEC9A2] text-xs text-[#4A2E1B] placeholder-[#A68966] focus:outline-none focus:border-[#E59D10] w-32 sm:w-36"
+                  class="px-3 py-1.5 rounded-xl bg-[#FFFDF8] border border-[#DEC9A2] text-xs text-[#4A2E1B] placeholder-[#A68966] focus:outline-none focus:border-[#E59D10] flex-1 sm:flex-none sm:w-40"
                 />
               </div>
             </div>
@@ -871,9 +871,9 @@
       massCount: null, // số buổi tham dự Thánh lễ (tối đa 60)
       catCount: null,  // số buổi học Giáo lý (tối đa 18)
       grades: {
-        hk1: { mieng: null, p15: null, khaokinh: null, ghk1: null, hk1: null, tb1: null },
-        hk2: { mieng: null, p15: null, khaokinh: null, ghk2: null, hk2: null, tb2: null },
-        tongket: null
+        hk1: { mieng: 0, p15: 0, khaokinh: 0, ghk1: 0, hk1: 0, tb1: 0 },
+        hk2: { mieng: 0, p15: 0, khaokinh: 0, ghk2: 0, hk2: 0, tb2: 0 },
+        tongket: 0
       }
     }));
 
@@ -989,11 +989,13 @@
 
     function setStudentFilter(f) {
       studentFilter = f;
-      ['all', 'alert'].forEach(k => {
-        document.getElementById('f-' + k).className = k === f
-          ? 'px-2.5 py-0.5 rounded-full cursor-pointer transition bg-[#4A2E1B] text-[#FFCA3A]'
-          : 'px-2.5 py-0.5 rounded-full cursor-pointer transition text-[#6E492D] hover:bg-[#EBDAB8]';
-      });
+      const base = 'px-4 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition border shadow-sm whitespace-nowrap';
+      document.getElementById('f-all').className = f === 'all'
+        ? base + ' bg-[#4A2E1B] text-[#FFCA3A] border-[#4A2E1B]'
+        : base + ' bg-[#FFFDF8] text-[#5C3D2E] border-[#DEC9A2] hover:bg-[#F3E7CE]';
+      document.getElementById('f-alert').className = f === 'alert'
+        ? base + ' bg-[#C84B31] text-white border-[#C84B31]'
+        : base + ' bg-[#FFFDF8] text-[#B83A22] border-[#F2C3B8] hover:bg-[#FDECE8]';
       renderStudents();
     }
 
@@ -1057,15 +1059,15 @@
     function statusBadgeHTML(s) {
       const ev = getStudentEval(s);
       if (!ev.hasMass && !ev.hasCat) {
-        return `<span class="px-2 py-0.5 rounded-full bg-[#F5EFE2] text-[#8C6239] text-[10px] font-bold">Chưa nhập</span>`;
+        return `<span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full bg-[#F5EFE2] text-[#8C6239] text-[10px] font-bold">Chưa nhập</span>`;
       }
       if (ev.isAlert) {
         const reason = (ev.massFail && ev.catFail)
           ? 'Thiếu Thánh Lễ & Giáo lý'
           : (ev.massFail ? 'Thiếu Thánh Lễ' : 'Thiếu Giáo lý');
-        return `<span class="px-2 py-0.5 rounded-full bg-[#FDECE8] text-[#C84B31] border border-[#F5BFB4] text-[10px] font-extrabold">⚠ ${reason}</span>`;
+        return `<span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full bg-[#FDECE8] text-[#C84B31] border border-[#F5BFB4] text-[10px] font-extrabold">⚠ ${reason}</span>`;
       }
-      return `<span class="px-2 py-0.5 rounded-full bg-[#E8F5EE] text-[#2F6B48] border border-[#B9DFC8] text-[10px] font-bold">Đạt</span>`;
+      return `<span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-full bg-[#E8F5EE] text-[#2F6B48] border border-[#B9DFC8] text-[10px] font-bold">Đạt</span>`;
     }
 
     function renderStudentsTableStatus(mhv) {
@@ -1135,14 +1137,12 @@
       document.getElementById('studentsMobileCards').innerHTML = filtered.map(s => {
         const ev = getStudentEval(s);
         return `
-          <div class="p-2.5 rounded-xl bg-[#FAF4E6] border ${ev.isAlert ? 'border-[#F2C3B8]' : 'border-[#EADBC0]'} space-y-1.5">
+          <div class="p-2.5 rounded-xl bg-[#FAF4E6] border ${ev.isAlert ? 'border-[#F2C3B8]' : 'border-[#EADBC0]'} space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <p class="text-xs font-extrabold text-[#4A2E1B] truncate">${s.stt}. ${s.fullName}</p>
-                <p class="text-[10px] font-mono text-[#8C6239]">MHV: ${s.mhv}</p>
-              </div>
-              <span id="st-badge-m-${s.mhv}">${statusBadgeHTML(s)}</span>
+              <p class="text-xs font-extrabold text-[#4A2E1B] leading-snug">${s.stt}. ${s.fullName}</p>
+              <span class="text-[10px] font-mono text-[#8C6239] shrink-0">${s.mhv}</span>
             </div>
+            <div id="st-badge-m-${s.mhv}">${statusBadgeHTML(s)}</div>
             <div class="flex flex-wrap items-center gap-2 text-xs">
               <label id="tl-wrap-m-${s.mhv}" class="${massWrapCls(s)} font-bold text-xs">
                 Thánh Lễ:
@@ -1263,7 +1263,7 @@
 
     function renderGrades() {
       const scoredRanked = students
-        .filter(s => s.grades.tongket !== null)
+        .filter(s => s.grades.tongket !== null && s.grades.tongket > 0)
         .sort((a, b) => b.grades.tongket - a.grades.tongket || a.stt - b.stt);
 
       // 1. Render Top-3 Podium (display order: Silver #2 | Gold #1 | Bronze #3)
@@ -1620,7 +1620,7 @@
     });
 
     // shortcut: lưu cục bộ bằng localStorage trên từng thiết bị, nâng cấp lên Google Sheets khi cần đồng bộ nhiều GLV
-    const STORAGE_KEY = 'sd3d_dashboard_v1';
+    const STORAGE_KEY = 'sd3d_dashboard_v2';
     function saveState() {
       try {
         const attendance = {};
@@ -1667,7 +1667,7 @@
     setPayerFilter('all');
     switchTab('students');
     fillSampleAttendance(true);
-    fillSampleGrades(true);
+    renderGrades();
     if (loadState()) { renderStudents(); renderGrades(); }
     renderFundAll();
   </script>
